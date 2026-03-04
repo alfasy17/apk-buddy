@@ -9,7 +9,7 @@ import Image from 'next/image'
 
 export default function EditProfilePage() {
   const router = useRouter()
-  const [profileImage, setProfileImage] = useState('https://api.dicebear.com/7.x/avataaars/svg?seed=user')
+  const [profileImage, setProfileImage] = useState('https://ui-avatars.com/api/?name=User&background=6C5CE7&color=fff&bold=true&size=128')
   const [formData, setFormData] = useState({
     name: 'Your Name',
     username: 'username',
@@ -21,8 +21,8 @@ export default function EditProfilePage() {
 
   const handleImageUpload = () => {
     // Simulasi upload foto
-    const randomSeed = Math.random().toString(36).substring(7)
-    setProfileImage(`https://api.dicebear.com/7.x/avataaars/svg?seed=${randomSeed}`)
+    const randomNum = Math.floor(Math.random() * 70) + 1
+    setProfileImage(`https://i.pravatar.cc/150?img=${randomNum}`)
   }
 
   const handleSave = () => {

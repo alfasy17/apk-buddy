@@ -9,7 +9,7 @@ import Image from 'next/image'
 const storiesData = [
   {
     id: 1,
-    user: { name: 'John', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=john' },
+    user: { name: 'John', avatar: 'https://i.pravatar.cc/150?img=12' },
     stories: [
       { 
         image: 'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=800', 
@@ -27,7 +27,7 @@ const storiesData = [
   },
   {
     id: 2,
-    user: { name: 'Sarah', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah' },
+    user: { name: 'Sarah', avatar: 'https://i.pravatar.cc/150?img=5' },
     stories: [
       { 
         image: 'https://images.unsplash.com/photo-1682687220063-4742bd7fd538?w=800', 

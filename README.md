@@ -33,20 +33,47 @@ Modern social media application built with Next.js 14 (App Router), TypeScript, 
 - **Animations:** Framer Motion
 - **Icons:** Lucide React
 - **Images:** Next/Image with Unsplash & DiceBear
+- **Database:** Supabase (PostgreSQL)
+- **Authentication:** Supabase Auth
+- **Storage:** Supabase Storage
 
 ## Getting Started
 
-1. Install dependencies:
+### 1. Install dependencies:
 ```bash
 npm install
 ```
 
-2. Run the development server:
+### 2. Setup Supabase (Optional - Demo mode available)
+
+Untuk menggunakan database dan authentication yang sebenarnya:
+
+```bash
+# Lihat panduan lengkap
+cat SUPABASE_QUICKSTART.md
+
+# Atau baca dokumentasi detail
+cat SUPABASE_SETUP.md
+```
+
+Quick setup:
+- Buat project di https://supabase.com
+- Copy `.env.local.example` ke `.env.local`
+- Isi dengan Supabase credentials
+- Jalankan SQL schema dari `SUPABASE_SETUP.md`
+
+### 3. Run the development server:
 ```bash
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+### 4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+### Demo Mode
+App bisa berjalan tanpa Supabase menggunakan demo accounts:
+- demo@buddy.com / demo123
+- alex@buddy.com / alex123
+- sarah@buddy.com / sarah123
 
 ## Project Structure
 
@@ -136,3 +163,23 @@ Edit `tailwind.config.ts` to customize colors:
 
 ## Next Steps:
 Run `npm install` then `npm run dev` to see all improvements!
+
+## 🚀 Supabase Integration
+
+Project ini sudah terintegrasi dengan Supabase untuk database, authentication, dan storage.
+
+### 📖 Dokumentasi Lengkap
+
+**🎯 Mulai Di Sini:**
+- **[SUPABASE_RINGKASAN.md](SUPABASE_RINGKASAN.md)** - Ringkasan lengkap dalam Bahasa Indonesia
+- **[INSTALL_SUPABASE.md](INSTALL_SUPABASE.md)** - Setup dalam 5 menit
+
+**📚 Dokumentasi Lainnya:**
+- [SUPABASE_README.md](SUPABASE_README.md) - Overview & navigasi
+- [SUPABASE_QUICKSTART.md](SUPABASE_QUICKSTART.md) - Quick start guide
+- [SUPABASE_SETUP.md](SUPABASE_SETUP.md) - Setup lengkap & detail
+- [SUPABASE_EXAMPLES.md](SUPABASE_EXAMPLES.md) - Contoh code praktis
+- [SUPABASE_IMPLEMENTATION_CHECKLIST.md](SUPABASE_IMPLEMENTATION_CHECKLIST.md) - Checklist implementasi
+- [SUPABASE_TROUBLESHOOTING.md](SUPABASE_TROUBLESHOOTING.md) - Solusi masalah umum
+
+**Demo Mode:** App bisa berjalan tanpa Supabase menggunakan demo accounts untuk testing.

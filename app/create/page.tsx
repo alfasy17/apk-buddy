@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Upload, Image as ImageIcon, X, ArrowLeft } from 'lucide-react'
+import { Upload, Image as ImageIcon, X, ArrowLeft, Home, Search, PlusSquare, Heart, User } from 'lucide-react'
 import Link from 'next/link'
 
 export default function CreatePage() {
@@ -24,14 +24,14 @@ export default function CreatePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 pb-20">
       {/* Header */}
       <header className="bg-white/80 border-b border-green-100 px-4 py-3 sticky top-0 z-10 shadow-lg backdrop-blur-md">
         <div className="max-w-2xl mx-auto flex items-center justify-between">
           <Link href="/home">
             <ArrowLeft className="w-6 h-6 cursor-pointer hover:text-primary transition" />
           </Link>
-          <h1 className="text-xl font-bold">Create Post</h1>
+          <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-purple-600">Create Post</h1>
           <button
             onClick={handlePost}
             disabled={!selectedImage}
@@ -94,7 +94,7 @@ export default function CreatePage() {
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
                 placeholder="Write a caption..."
-                className="w-full h-32 resize-none focus:outline-none text-gray-700"
+                className="w-full h-32 resize-none focus:outline-none text-gray-700 bg-transparent"
                 maxLength={500}
               />
               <div className="flex items-center justify-between mt-4 pt-4 border-t">

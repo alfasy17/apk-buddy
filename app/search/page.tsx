@@ -15,10 +15,10 @@ const trendingTopics = [
 ]
 
 const suggestedUsers = [
-  { name: 'Alex Johnson', username: 'alexj', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=alex1', followers: '12.5K' },
-  { name: 'Sarah Wilson', username: 'sarahw', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah1', followers: '8.2K' },
-  { name: 'Mike Chen', username: 'mikechen', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=mike1', followers: '15.8K' },
-  { name: 'Emma Davis', username: 'emmad', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=emma1', followers: '22.1K' },
+  { name: 'Alex Johnson', username: 'alexj', avatar: 'https://i.pravatar.cc/150?img=11', followers: '12.5K' },
+  { name: 'Sarah Wilson', username: 'sarahw', avatar: 'https://i.pravatar.cc/150?img=5', followers: '8.2K' },
+  { name: 'Mike Chen', username: 'mikechen', avatar: 'https://i.pravatar.cc/150?img=13', followers: '15.8K' },
+  { name: 'Emma Davis', username: 'emmad', avatar: 'https://i.pravatar.cc/150?img=9', followers: '22.1K' },
 ]
 
 export default function SearchPage() {
@@ -150,23 +150,62 @@ export default function SearchPage() {
       </div>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t">
-        <div className="max-w-2xl mx-auto flex justify-around py-3">
-          <Link href="/home">
-            <Home className="w-6 h-6" />
-          </Link>
-          <Link href="/search">
-            <SearchIcon className="w-6 h-6 text-primary" />
-          </Link>
-          <Link href="/create">
-            <PlusSquare className="w-6 h-6" />
-          </Link>
-          <Link href="/notifications">
-            <Heart className="w-6 h-6" />
-          </Link>
-          <Link href="/profile">
-            <User className="w-6 h-6" />
-          </Link>
+      <nav className="fixed bottom-0 left-0 right-0 z-50">
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/95 to-white/80 backdrop-blur-xl border-t border-blue-100/50 shadow-2xl" />
+        
+        <div className="relative max-w-2xl mx-auto px-6 py-4">
+          <div className="flex justify-around items-center">
+            <motion.div whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }} className="flex flex-col items-center gap-1">
+              <Link href="/home">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-purple-100 hover:to-pink-100">
+                  <Home className="w-6 h-6 text-gray-600 hover:text-purple-600 transition-colors" />
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Home</span>
+            </motion.div>
+
+            <motion.div whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }} className="flex flex-col items-center gap-1">
+              <Link href="/search" className="relative">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg">
+                  <SearchIcon className="w-6 h-6 text-blue-600" />
+                </div>
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"
+                />
+              </Link>
+              <span className="text-xs font-bold text-blue-600">Search</span>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.1, y: -8 }} whileTap={{ scale: 0.95 }} className="relative -mt-8">
+              <Link href="/create">
+                <div className="absolute inset-0 bg-primary rounded-3xl blur-xl opacity-60 animate-pulse" />
+                <div className="relative w-16 h-16 rounded-3xl bg-primary flex items-center justify-center shadow-2xl border-4 border-white">
+                  <PlusSquare className="w-8 h-8 text-white" strokeWidth={2.5} />
+                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-white/40 to-transparent opacity-50" />
+                </div>
+              </Link>
+            </motion.div>
+
+            <motion.div whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }} className="flex flex-col items-center gap-1">
+              <Link href="/notifications">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-pink-100 hover:to-red-100">
+                  <Heart className="w-6 h-6 text-gray-600 hover:text-pink-600 transition-colors" />
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Likes</span>
+            </motion.div>
+
+            <motion.div whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }} className="flex flex-col items-center gap-1">
+              <Link href="/profile">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-primary/20 hover:to-primary/30">
+                  <User className="w-6 h-6 text-primary" strokeWidth={2} />
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Profile</span>
+            </motion.div>
+          </div>
         </div>
       </nav>
     </div>

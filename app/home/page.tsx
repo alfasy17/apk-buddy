@@ -10,35 +10,35 @@ const stories = [
   { 
     id: 1, 
     name: 'Your Story', 
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=you', 
+    avatar: 'https://ui-avatars.com/api/?name=You&background=6C5CE7&color=fff&bold=true', 
     isYou: true
   },
   { 
     id: 2, 
     name: 'John', 
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=john'
+    avatar: 'https://i.pravatar.cc/150?img=12'
   },
   { 
     id: 3, 
     name: 'Sarah', 
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sarah'
+    avatar: 'https://i.pravatar.cc/150?img=5'
   },
   { 
     id: 4, 
     name: 'Mike', 
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=mike'
+    avatar: 'https://i.pravatar.cc/150?img=13'
   },
   { 
     id: 5, 
     name: 'Emma', 
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=emma'
+    avatar: 'https://i.pravatar.cc/150?img=9'
   },
 ]
 
 const posts = [
   {
     id: 1,
-    user: { name: 'Alex Johnson', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=alex', verified: true },
+    user: { name: 'Alex Johnson', avatar: 'https://i.pravatar.cc/150?img=11', verified: true },
     image: 'https://images.unsplash.com/photo-1682687220742-aba13b6e50ba?w=800',
     likes: 1234,
     comments: 89,
@@ -48,7 +48,7 @@ const posts = [
   },
   {
     id: 2,
-    user: { name: 'Maria Garcia', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=maria', verified: false },
+    user: { name: 'Maria Garcia', avatar: 'https://i.pravatar.cc/150?img=10', verified: false },
     image: 'https://images.unsplash.com/photo-1682687221038-404cb8830901?w=800',
     likes: 856,
     comments: 45,
@@ -58,7 +58,7 @@ const posts = [
   },
   {
     id: 3,
-    user: { name: 'David Kim', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=david', verified: true },
+    user: { name: 'David Kim', avatar: 'https://i.pravatar.cc/150?img=14', verified: true },
     image: 'https://images.unsplash.com/photo-1682687220063-4742bd7fd538?w=800',
     likes: 2341,
     comments: 156,
@@ -68,7 +68,7 @@ const posts = [
   },
   {
     id: 4,
-    user: { name: 'Sophie Chen', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sophie', verified: false },
+    user: { name: 'Sophie Chen', avatar: 'https://i.pravatar.cc/150?img=20', verified: false },
     image: 'https://images.unsplash.com/photo-1682687220923-c58b9a4592ae?w=800',
     likes: 567,
     comments: 23,
@@ -283,47 +283,98 @@ export default function HomePage() {
       </div>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white/90 border-t border-purple-100 shadow-2xl backdrop-blur-md">
-        <div className="max-w-2xl mx-auto flex justify-around py-3">
-          <motion.div whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }}>
-            <Link href="/home">
-              <div className="flex flex-col items-center gap-1">
-                <Home className="w-7 h-7 text-purple-600 drop-shadow-md" />
-                <span className="text-xs font-bold text-purple-600">Home</span>
-              </div>
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }}>
-            <Link href="/search">
-              <div className="flex flex-col items-center gap-1">
-                <Search className="w-7 h-7 hover:text-blue-600 transition" />
-                <span className="text-xs font-semibold text-gray-600">Search</span>
-              </div>
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.15, y: -5 }} whileTap={{ scale: 0.9 }}>
-            <Link href="/create">
-              <div className="w-14 h-14 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 rounded-2xl flex items-center justify-center shadow-2xl -mt-6 border-4 border-white">
-                <PlusSquare className="w-7 h-7 text-white" />
-              </div>
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }}>
-            <Link href="/notifications">
-              <div className="flex flex-col items-center gap-1">
-                <Heart className="w-7 h-7 hover:text-pink-600 transition" />
-                <span className="text-xs font-semibold text-gray-600">Likes</span>
-              </div>
-            </Link>
-          </motion.div>
-          <motion.div whileHover={{ scale: 1.15, y: -2 }} whileTap={{ scale: 0.9 }}>
-            <Link href="/profile">
-              <div className="flex flex-col items-center gap-1">
-                <User className="w-7 h-7 hover:text-purple-600 transition" />
-                <span className="text-xs font-semibold text-gray-600">Profile</span>
-              </div>
-            </Link>
-          </motion.div>
+      <nav className="fixed bottom-0 left-0 right-0 z-50">
+        {/* Gradient Background with Blur */}
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/95 to-white/80 backdrop-blur-xl border-t border-purple-100/50 shadow-2xl" />
+        
+        {/* Navigation Content */}
+        <div className="relative max-w-2xl mx-auto px-6 py-4">
+          <div className="flex justify-around items-center">
+            {/* Home */}
+            <motion.div 
+              whileHover={{ y: -4 }} 
+              whileTap={{ scale: 0.9 }}
+              className="flex flex-col items-center gap-1"
+            >
+              <Link href="/home" className="relative">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg">
+                  <Home className="w-6 h-6 text-purple-600" />
+                </div>
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-purple-600 rounded-full"
+                />
+              </Link>
+              <span className="text-xs font-bold text-purple-600">Home</span>
+            </motion.div>
+
+            {/* Search */}
+            <motion.div 
+              whileHover={{ y: -4 }} 
+              whileTap={{ scale: 0.9 }}
+              className="flex flex-col items-center gap-1"
+            >
+              <Link href="/search">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-blue-100 hover:to-purple-100">
+                  <Search className="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors" />
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Search</span>
+            </motion.div>
+
+            {/* Create (Center) */}
+            <motion.div 
+              whileHover={{ scale: 1.1, y: -8 }} 
+              whileTap={{ scale: 0.95 }}
+              className="relative -mt-8"
+            >
+              <Link href="/create">
+                {/* Glow Effect */}
+                <div className="absolute inset-0 bg-primary rounded-3xl blur-xl opacity-60 animate-pulse" />
+                
+                {/* Main Button */}
+                <div className="relative w-16 h-16 rounded-3xl bg-primary flex items-center justify-center shadow-2xl border-4 border-white">
+                  <PlusSquare className="w-8 h-8 text-white" strokeWidth={2.5} />
+                  
+                  {/* Shine Effect */}
+                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-white/40 to-transparent opacity-50" />
+                </div>
+              </Link>
+            </motion.div>
+
+            {/* Notifications */}
+            <motion.div 
+              whileHover={{ y: -4 }} 
+              whileTap={{ scale: 0.9 }}
+              className="flex flex-col items-center gap-1"
+            >
+              <Link href="/notifications" className="relative">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-pink-100 hover:to-red-100">
+                  <Heart className="w-6 h-6 text-gray-600 hover:text-pink-600 transition-colors" />
+                </div>
+                {/* Notification Badge */}
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center border-2 border-white shadow-lg">
+                  <span className="text-xs font-bold text-white">3</span>
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Likes</span>
+            </motion.div>
+
+            {/* Profile */}
+            <motion.div 
+              whileHover={{ y: -4 }} 
+              whileTap={{ scale: 0.9 }}
+              className="flex flex-col items-center gap-1"
+            >
+              <Link href="/profile">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/10 to-primary/20 flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:from-primary/20 hover:to-primary/30">
+                  <User className="w-6 h-6 text-primary" strokeWidth={2} />
+                </div>
+              </Link>
+              <span className="text-xs font-semibold text-gray-600">Profile</span>
+            </motion.div>
+          </div>
         </div>
       </nav>
     </div>
